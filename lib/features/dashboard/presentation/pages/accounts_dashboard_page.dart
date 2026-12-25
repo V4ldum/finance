@@ -8,8 +8,8 @@ import 'package:finance/features/dashboard/presentation/widgets/pie_chart.dart';
 import 'package:finance/features/dashboard/presentation/widgets/shimmer_dashboard.dart';
 import 'package:finance/shared/presentation/providers/app_cache_controller.dart';
 import 'package:finance/shared/presentation/widgets/default_error_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class AccountsDashboardPage extends ConsumerWidget {

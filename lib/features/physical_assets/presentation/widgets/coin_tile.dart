@@ -4,9 +4,9 @@ import 'package:finance/features/physical_assets/presentation/widgets/coin_image
 import 'package:finance/shared/constants/app_icon_size.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/utils/go_router.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CoinSearchTile extends StatelessWidget {
   const CoinSearchTile({required this.coin, super.key});

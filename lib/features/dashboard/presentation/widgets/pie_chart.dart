@@ -1,6 +1,6 @@
 import 'package:finance/shared/constants/app_duration.dart';
 import 'package:fl_chart/fl_chart.dart' as chart;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PieChart extends StatelessWidget {
   const PieChart({

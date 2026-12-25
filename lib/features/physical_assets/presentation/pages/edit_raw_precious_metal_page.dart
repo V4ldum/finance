@@ -7,10 +7,10 @@ import 'package:finance/features/physical_assets/domain/models/precious_metal_ty
 import 'package:finance/features/physical_assets/presentation/providers/precious_metal_estimated_value_controller.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/utils/validators/string_validator.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class EditRawPreciousMetalPage extends ConsumerStatefulWidget {
@@ -138,24 +138,21 @@ class _EditRawPreciousMetalPageState extends ConsumerState<EditRawPreciousMetalP
           );
     } on DisplayableException catch (e) {
       if (context.mounted) {
-        unawaited(
-          showDialog<void>(
-            // Linter doesn't recognize that we check if context was mounted
-            // ignore: use_build_context_synchronously
-            context: context,
-            builder:
-                (context) => AlertDialog(
-                  title: Text(e.title),
-                  content: Text(e.message),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        context.pop();
-                      },
-                      child: Text(S.current.ok),
-                    ),
-                  ],
-                ),
+        showDialog<void>(
+          // Linter doesn't recognize that we check if context was mounted
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(e.title),
+            content: Text(e.message),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  context.pop();
+                },
+                child: Text(S.current.ok),
+              ),
+            ],
           ),
         );
       }
@@ -198,24 +195,21 @@ class _EditRawPreciousMetalPageState extends ConsumerState<EditRawPreciousMetalP
           );
     } on DisplayableException catch (e) {
       if (context.mounted) {
-        unawaited(
-          showDialog<void>(
-            // Linter doesn't recognize that we check if context was mounted
-            // ignore: use_build_context_synchronously
-            context: context,
-            builder:
-                (context) => AlertDialog(
-                  title: Text(e.title),
-                  content: Text(e.message),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        context.pop();
-                      },
-                      child: Text(S.current.ok),
-                    ),
-                  ],
-                ),
+        showDialog<void>(
+          // Linter doesn't recognize that we check if context was mounted
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(e.title),
+            content: Text(e.message),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  context.pop();
+                },
+                child: Text(S.current.ok),
+              ),
+            ],
           ),
         );
       }
@@ -354,11 +348,10 @@ class _EditRawPreciousMetalPageState extends ConsumerState<EditRawPreciousMetalP
                                     expandedInsets: EdgeInsets.zero,
                                     inputDecorationTheme: const InputDecorationTheme(filled: true),
                                     onSelected: _onMetalDropdownChanged,
-                                    dropdownMenuEntries:
-                                        [
-                                          PreciousMetalTypeModel.gold,
-                                          PreciousMetalTypeModel.silver,
-                                        ].map((e) => DropdownMenuEntry(value: e, label: e.toIntlString())).toList(),
+                                    dropdownMenuEntries: [
+                                      PreciousMetalTypeModel.gold,
+                                      PreciousMetalTypeModel.silver,
+                                    ].map((e) => DropdownMenuEntry(value: e, label: e.toIntlString())).toList(),
                                   ),
                                 ),
                                 Expanded(
@@ -406,18 +399,17 @@ class _EditRawPreciousMetalPageState extends ConsumerState<EditRawPreciousMetalP
                                       debugPrint('$error');
                                       return TextSpan(text: S.current.unknownErrorTitle);
                                     },
-                                    loading:
-                                        () => const WidgetSpan(
-                                          alignment: PlaceholderAlignment.middle,
-                                          child: Padding(
-                                            padding: EdgeInsets.only(left: AppPadding.s),
-                                            child: SizedBox(
-                                              height: AppPadding.m,
-                                              width: AppPadding.m,
-                                              child: CircularProgressIndicator(strokeWidth: 1.5),
-                                            ),
-                                          ),
+                                    loading: () => const WidgetSpan(
+                                      alignment: PlaceholderAlignment.middle,
+                                      child: Padding(
+                                        padding: EdgeInsets.only(left: AppPadding.s),
+                                        child: SizedBox(
+                                          height: AppPadding.m,
+                                          width: AppPadding.m,
+                                          child: CircularProgressIndicator(strokeWidth: 1.5),
                                         ),
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -444,7 +436,11 @@ class _EditRawPreciousMetalPageState extends ConsumerState<EditRawPreciousMetalP
               ),
             ),
           ),
-          if (isLoading) const ColoredBox(color: Colors.black38, child: Center(child: CircularProgressIndicator())),
+          if (isLoading)
+            const ColoredBox(
+              color: Colors.black38,
+              child: Center(child: CircularProgressIndicator()),
+            ),
         ],
       ),
     );

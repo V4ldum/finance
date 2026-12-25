@@ -5,10 +5,10 @@ import 'package:finance/features/assets/application/assets_service.dart';
 import 'package:finance/features/assets/domain/models/asset_model.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/utils/validators/string_validator.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class EditCashPage extends ConsumerStatefulWidget {
@@ -99,24 +99,21 @@ class _EditCashPageState extends ConsumerState<EditCashPage> {
           );
     } on DisplayableException catch (e) {
       if (context.mounted) {
-        unawaited(
-          showDialog<void>(
-            // Linter doesn't recognize that we check if context was mounted
-            // ignore: use_build_context_synchronously
-            context: context,
-            builder:
-                (context) => AlertDialog(
-                  title: Text(e.title),
-                  content: Text(e.message),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        context.pop();
-                      },
-                      child: Text(S.current.ok),
-                    ),
-                  ],
-                ),
+        showDialog<void>(
+          // Linter doesn't recognize that we check if context was mounted
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(e.title),
+            content: Text(e.message),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  context.pop();
+                },
+                child: Text(S.current.ok),
+              ),
+            ],
           ),
         );
       }
@@ -153,24 +150,21 @@ class _EditCashPageState extends ConsumerState<EditCashPage> {
           .addCashPhysicalAsset(name: _nameController.text, possessed: _possessed, unitValue: _unitValue);
     } on DisplayableException catch (e) {
       if (context.mounted) {
-        unawaited(
-          showDialog<void>(
-            // Linter doesn't recognize that we check if context was mounted
-            // ignore: use_build_context_synchronously
-            context: context,
-            builder:
-                (context) => AlertDialog(
-                  title: Text(e.title),
-                  content: Text(e.message),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        context.pop();
-                      },
-                      child: Text(S.current.ok),
-                    ),
-                  ],
-                ),
+        showDialog<void>(
+          // Linter doesn't recognize that we check if context was mounted
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(e.title),
+            content: Text(e.message),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  context.pop();
+                },
+                child: Text(S.current.ok),
+              ),
+            ],
           ),
         );
       }
@@ -304,7 +298,11 @@ class _EditCashPageState extends ConsumerState<EditCashPage> {
               ),
             ),
           ),
-          if (isLoading) const ColoredBox(color: Colors.black38, child: Center(child: CircularProgressIndicator())),
+          if (isLoading)
+            const ColoredBox(
+              color: Colors.black38,
+              child: Center(child: CircularProgressIndicator()),
+            ),
         ],
       ),
     );

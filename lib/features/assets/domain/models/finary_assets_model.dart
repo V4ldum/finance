@@ -22,6 +22,7 @@ class FinaryAssetsModel {
         // Stocks
         ...stocks.accounts
             .expand((e) => e.securities)
+            .where((e) => e.security.symbol != null) // Remove past positions
             .map((e) => FinaryAssetModel.fromStockAccountSecurityDto(e, cache)),
         // Accounts
         if (checkingAccounts.accounts.isNotEmpty)

@@ -16,10 +16,8 @@ import 'package:finance/features/settings/presentation/pages/import_export_page.
 import 'package:finance/features/settings/presentation/pages/physical_assets_settings_page.dart';
 import 'package:finance/features/settings/presentation/pages/settings_page.dart';
 import 'package:finance/shared/presentation/pages/loading_page.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 
-@protected
 final router = GoRouter(
   initialLocation: AppRoutes._loadingPath,
   routes: [

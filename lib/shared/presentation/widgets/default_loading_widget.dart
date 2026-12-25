@@ -1,5 +1,5 @@
 import 'package:finance/shared/constants/app_padding.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DefaultLoadingWidget extends StatelessWidget {
   const DefaultLoadingWidget({super.key});

@@ -10,9 +10,9 @@ import 'package:finance/features/dashboard/presentation/pages/precious_metals_da
 import 'package:finance/features/dashboard/presentation/pages/stocks_dashboard_page.dart';
 import 'package:finance/features/dashboard/presentation/widgets/last_sync_text.dart';
 import 'package:finance/shared/constants/app_padding.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part '_generated/providers.g.dart';

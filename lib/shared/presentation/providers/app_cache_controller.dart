@@ -1,5 +1,3 @@
-// Silence issue with Freeze not recognizing syntax
-// ignore_for_file: avoid_final_parameters
 import 'package:finance/features/assets/application/assets_service.dart';
 import 'package:finance/features/assets/domain/models/finary_assets_model.dart';
 import 'package:finance/features/assets/domain/models/physical_assets_model.dart';
@@ -18,14 +16,14 @@ part '_generated/app_cache_controller.g.dart';
 @unfreezed
 sealed class AppCache with _$AppCache {
   factory AppCache({
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default('') final String applicationDirectory,
-    @Default('') final String finarySessionId,
-    @Default('') final String customBackApiKey,
-    @Default(PhysicalAssetsSettingsPage.defaultGSRGoldFavorableRatio) final double gsrGoldFavorableRatio,
-    @Default(PhysicalAssetsSettingsPage.defaultGSRSilverFavorableRatio) final double gsrSilverFavorableRatio,
-    @Default(PhysicalAssetsSettingsPage.defaultSPGRSPFavorableRatio) final double spgrSPFavorableRatio,
-    @Default(PhysicalAssetsSettingsPage.defaultSPGRGoldFavorableRatio) final double spgrGoldFavorableRatio,
-    @Default([]) final List<String> investmentStocksSymbols,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default('') String applicationDirectory,
+    @Default('') String finarySessionId,
+    @Default('') String customBackApiKey,
+    @Default(PhysicalAssetsSettingsPage.defaultGSRGoldFavorableRatio) double gsrGoldFavorableRatio,
+    @Default(PhysicalAssetsSettingsPage.defaultGSRSilverFavorableRatio) double gsrSilverFavorableRatio,
+    @Default(PhysicalAssetsSettingsPage.defaultSPGRSPFavorableRatio) double spgrSPFavorableRatio,
+    @Default(PhysicalAssetsSettingsPage.defaultSPGRGoldFavorableRatio) double spgrGoldFavorableRatio,
+    @Default([]) List<String> investmentStocksSymbols,
     @JsonKey(includeFromJson: false, includeToJson: false) FinaryAssetsModel? finaryAssets,
     @JsonKey(includeFromJson: false, includeToJson: false) PhysicalAssetsModel? physicalAssets,
   }) = _AppCache;
@@ -63,8 +61,9 @@ class AppCacheController extends _$AppCacheController {
       spgrSPFavorableRatio: await ref.read(localStorageRepositoryProvider).getSPGRSPFavorableRatio(),
       spgrGoldFavorableRatio: await ref.read(localStorageRepositoryProvider).getSPGRGoldFavorableRatio(),
       finaryAssets: state.finarySessionId.isNotEmpty ? await ref.read(assetsServiceProvider).getFinaryAssets() : null,
-      physicalAssets:
-          state.customBackApiKey.isNotEmpty ? await ref.read(assetsServiceProvider).getPhysicalAssets() : null,
+      physicalAssets: state.customBackApiKey.isNotEmpty
+          ? await ref.read(assetsServiceProvider).getPhysicalAssets()
+          : null,
     );
   }
 

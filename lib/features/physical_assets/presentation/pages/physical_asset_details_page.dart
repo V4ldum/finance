@@ -9,11 +9,11 @@ import 'package:finance/features/physical_assets/domain/models/precious_metal_ty
 import 'package:finance/features/physical_assets/presentation/widgets/coin_features.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/utils/go_router.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class PhysicalAssetDetailsPage extends ConsumerStatefulWidget {
@@ -51,15 +51,14 @@ class _PhysicalAssetDetailsPageState extends ConsumerState<PhysicalAssetDetailsP
   Future<void> _onTapDelete() async {
     final deleteItem = await showDialog<bool>(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: Text(S.current.deleteDialogTitle),
-            content: Text(S.current.deleteDialogContent(widget.asset.name)),
-            actions: [
-              TextButton(onPressed: () => context.pop(false), child: Text(S.current.no)),
-              TextButton(onPressed: () => context.pop(true), child: Text(S.current.yes)),
-            ],
-          ),
+      builder: (context) => AlertDialog(
+        title: Text(S.current.deleteDialogTitle),
+        content: Text(S.current.deleteDialogContent(widget.asset.name)),
+        actions: [
+          TextButton(onPressed: () => context.pop(false), child: Text(S.current.no)),
+          TextButton(onPressed: () => context.pop(true), child: Text(S.current.yes)),
+        ],
+      ),
     );
 
     if (deleteItem ?? false) {
@@ -71,24 +70,21 @@ class _PhysicalAssetDetailsPageState extends ConsumerState<PhysicalAssetDetailsP
         await ref.read(assetsServiceProvider).removePhysicalAsset(widget.asset);
       } on DisplayableException catch (e) {
         if (context.mounted) {
-          unawaited(
-            showDialog<void>(
-              // Linter doesn't recognize that we check if context was mounted
-              // ignore: use_build_context_synchronously
-              context: context,
-              builder:
-                  (context) => AlertDialog(
-                    title: Text(e.title),
-                    content: Text(e.message),
-                    actions: [
-                      TextButton(
-                        onPressed: () {
-                          context.pop();
-                        },
-                        child: Text(S.current.ok),
-                      ),
-                    ],
-                  ),
+          showDialog<void>(
+            // Linter doesn't recognize that we check if context was mounted
+            // ignore: use_build_context_synchronously
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(e.title),
+              content: Text(e.message),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    context.pop();
+                  },
+                  child: Text(S.current.ok),
+                ),
+              ],
             ),
           );
         }
@@ -183,10 +179,9 @@ class _PhysicalAssetDetailsPageState extends ConsumerState<PhysicalAssetDetailsP
                                 '${(widget.asset as PreciousMetalAssetModel).metalType.toIntlString()} ${(widget.asset as PreciousMetalAssetModel).purity} %',
                           ),
                       CoinFeature(
-                        title:
-                            widget.asset.type == AssetTypeModel.cash
-                                ? S.current.total
-                                : S.current.estimatedPrice.replaceAll(':', ''),
+                        title: widget.asset.type == AssetTypeModel.cash
+                            ? S.current.total
+                            : S.current.estimatedPrice.replaceAll(':', ''),
                         content: NumberFormat.simpleCurrency(decimalDigits: 0, name: 'EUR').format(widget.asset.total),
                       ),
                     ],
@@ -211,7 +206,11 @@ class _PhysicalAssetDetailsPageState extends ConsumerState<PhysicalAssetDetailsP
             ),
           ),
         ),
-        if (isLoading) const ColoredBox(color: Colors.black38, child: Center(child: CircularProgressIndicator())),
+        if (isLoading)
+          const ColoredBox(
+            color: Colors.black38,
+            child: Center(child: CircularProgressIndicator()),
+          ),
       ],
     );
   }

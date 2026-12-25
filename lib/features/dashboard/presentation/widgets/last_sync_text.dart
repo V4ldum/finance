@@ -1,5 +1,5 @@
 import 'package:finance/_l10n/_generated/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LastSyncText extends StatelessWidget {
   const LastSyncText({required this.sync, super.key});

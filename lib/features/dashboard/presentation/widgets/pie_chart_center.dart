@@ -1,5 +1,5 @@
 import 'package:finance/shared/presentation/widgets/hideable_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PieChartCenter extends StatelessWidget {
   const PieChartCenter({required this.top, required this.bottom, this.size, super.key});

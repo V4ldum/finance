@@ -65,7 +65,7 @@ sealed class StockAccountSecurityDto with _$StockAccountSecurityDto {
 sealed class StockAccountSecurityInformationDto with _$StockAccountSecurityInformationDto {
   const factory StockAccountSecurityInformationDto({
     required String name,
-    required String symbol,
+    String? symbol,
     @JsonKey(defaultValue: '') required String isin, // International Security Identifier Number (ISIN)
     @JsonKey(name: 'logo_url') required String logoUrl,
     @JsonKey(name: 'current_price') required double unitPrice,

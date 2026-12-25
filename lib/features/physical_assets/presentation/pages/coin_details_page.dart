@@ -8,10 +8,10 @@ import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/constants/app_string.dart';
 import 'package:finance/shared/presentation/widgets/default_error_widget.dart';
 import 'package:finance/shared/utils/go_router.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 

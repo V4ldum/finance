@@ -9,8 +9,6 @@ linter:
 analyzer:
   errors:
     invalid_annotation_target: ignore
-  #plugins:
-  #  - custom_lint
   exclude:
     - lib/**/generated/** # Exclude all generated filed that you have no control over
     - lib/**/_generated/** # Exclude all generated filed that you have no control over
@@ -18,6 +16,9 @@ analyzer:
     - android/**
     - ios/**
     - web/**
+
+plugins:
+  riverpod_lint: ^3.2.0
 
 formatter:
   page_width: 120

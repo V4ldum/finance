@@ -4,9 +4,9 @@ import 'package:finance/features/physical_assets/presentation/widgets/coin_tile.
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/presentation/widgets/default_error_widget.dart';
 import 'package:finance/shared/presentation/widgets/default_loading_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class SearchCoinPage extends ConsumerStatefulWidget {

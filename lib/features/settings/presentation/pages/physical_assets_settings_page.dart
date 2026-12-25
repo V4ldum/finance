@@ -2,9 +2,9 @@ import 'package:finance/_l10n/_generated/l10n.dart';
 import 'package:finance/features/physical_assets/application/ratio_service.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/presentation/providers/app_cache_controller.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PhysicalAssetsSettingsPage extends ConsumerStatefulWidget {
   const PhysicalAssetsSettingsPage({super.key});

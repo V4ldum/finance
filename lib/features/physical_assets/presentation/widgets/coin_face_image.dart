@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:finance/features/physical_assets/domain/models/coin_model.dart';
 import 'package:finance/shared/constants/app_padding.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CoinFaceImage extends StatelessWidget {
   const CoinFaceImage({required this.coinFace, super.key});

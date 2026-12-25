@@ -1,7 +1,7 @@
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/presentation/widgets/hideable_text.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ChartItemCard extends StatelessWidget {
   const ChartItemCard({
@@ -42,7 +42,7 @@ class ChartItemCard extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (leading != null) leading!,
+                      ?leading,
                       if (leading != null) const SizedBox(width: AppPadding.s),
                       Expanded(
                         child: Text(

@@ -1,6 +1,6 @@
 import 'package:finance/shared/presentation/providers/providers.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HideableText extends ConsumerWidget {
   const HideableText(this.text, {this.suffix = '', this.hiddenText = '#####', super.key, this.textAlign, this.style});

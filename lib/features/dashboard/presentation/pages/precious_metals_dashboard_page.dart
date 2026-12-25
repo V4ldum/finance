@@ -9,8 +9,8 @@ import 'package:finance/features/dashboard/presentation/widgets/pie_chart.dart';
 import 'package:finance/features/physical_assets/domain/models/precious_metal_type_model.dart';
 import 'package:finance/shared/presentation/providers/app_cache_controller.dart';
 import 'package:finance/shared/utils/helpers.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PreciousMetalsDashboardPage extends ConsumerWidget {
   const PreciousMetalsDashboardPage({super.key});

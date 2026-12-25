@@ -8,9 +8,9 @@ import 'package:finance/features/dashboard/presentation/widgets/pie_chart.dart';
 import 'package:finance/features/dashboard/presentation/widgets/pie_chart_center.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/utils/helpers.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 Color _defaultColorManager(List<PieData> data, int index, int? selectedIndex) {
   return Utils.getNextChartColor(

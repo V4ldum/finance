@@ -5,10 +5,10 @@ import 'package:finance/shared/constants/app_duration.dart';
 import 'package:finance/shared/constants/app_padding.dart';
 import 'package:finance/shared/utils/validators/email_validator.dart';
 import 'package:finance/shared/utils/validators/string_validator.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class FinaryAuthenticationPage extends ConsumerWidget {

@@ -1,6 +1,6 @@
 import 'package:finance/_l10n/_generated/l10n.dart';
 import 'package:finance/shared/constants/app_padding.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class AuthenticationErrorCard extends StatelessWidget {

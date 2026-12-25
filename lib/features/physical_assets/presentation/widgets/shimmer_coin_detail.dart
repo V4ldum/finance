@@ -1,8 +1,7 @@
 import 'package:finance/shared/constants/app_component_size.dart';
 import 'package:finance/shared/constants/app_padding.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta_package/meta_package.dart';
 
 class ShimmerCoinDetail extends StatelessWidget {

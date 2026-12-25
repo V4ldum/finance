@@ -1,10 +1,10 @@
 import 'package:finance/_l10n/_generated/l10n.dart';
 import 'package:finance/shared/presentation/widgets/app_navigation_drawer.dart';
 import 'package:finance/shared/utils/go_router.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
